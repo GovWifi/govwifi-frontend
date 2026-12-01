@@ -1,0 +1,21 @@
+
+govlogger {
+    log_file = "/tmp/govwifi.log"
+    rotated_log_file = "/tmp/govwifi.rotated"
+    rotate_interval = 60
+    log_prog_command = "true"
+
+    authorize {
+        govlogger_line = "authorize: MaxSession:%{govlogger:max_sessions} UsedSessions:%{govlogger:used_sessions}\n"
+    }
+
+    authenticate {
+        govlogger_line = "authenticate: MaxSession:%{govlogger:max_sessions} UsedSessions:%{govlogger:used_sessions}\n"
+    }
+
+    accounting {
+        govlogger_line = "accounting: accounting-entered\n"
+    }
+
+}
+    
